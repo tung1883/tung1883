@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hi, I'm Tung
+# Hi, I'm tung1883
 
 ### Software Developer | Web Apps | Mobile Apps | Machine Learning Experiments
 
@@ -8,8 +8,10 @@ I build practical apps, full-stack projects, and research prototypes — from re
 
 <br />
 
+<!--
 <img src="https://komarev.com/ghpvc/?username=tung1883&style=for-the-badge" alt="Profile views" />
 <img src="https://img.shields.io/github/followers/tung1883?style=for-the-badge" alt="GitHub followers" />
+-->
 
 </div>
 
