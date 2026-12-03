@@ -1,6 +1,6 @@
-# Hi, I'm Tùng
+<img src="assets/header.svg" width="100%" alt="Hi, I'm Tùng, systems engineer">
 
-**Systems engineer in Hanoi.** I build high-performance, carefully crafted low-level software, from filesystems and devtools to agent harnesses for the AI age.
+I build high-performance, carefully crafted low-level software, from filesystems and devtools to agent harnesses for the AI age.
 
 ## What I'm building
 
@@ -21,16 +21,27 @@ A high-performance file manager written in Rust, with its own filesystem engines
 | [pman](https://github.com/tung1883/pman) | Man-style documentation for languages and tools, in your terminal |
 
 ## How I build
-- **Simple first.** Fewer things, done well.
-- **Fast by measurement.** Performance is part of the design.
-- **Careful where it matters.** The risky parts get the most testing.
+
+I started out wanting software to simply work. The more I built, the more I noticed that the programs I admired shared something: they felt obvious. They started fast, did what they said and didn't lose your work. Getting there was anything but obvious. It meant cutting features I liked, rereading code I thought was finished and measuring things I had only assumed. Along the way I found good teachers in the Unix tradition and in engineers like Linus Torvalds and Mitchell Hashimoto.
+
+This is what I've come to believe.
+
+**Simplicity is hard-won.** Complexity arrives quietly, one reasonable shortcut at a time. I fight it with small interfaces that hide real work, parts that each do one job well, and a willingness to delete. If I can't explain a design plainly, I don't understand it yet.
+
+**Performance means staying true to the hardware.** Caches, memory, disks and syscalls behave the way they behave, whatever the abstraction promises. I design with the machine instead of against it, and I let benchmarks settle the argument: measure, find the real bottleneck, change one thing, measure again.
+
+**Trust is earned through failure.** Disks fill up, power cuts out, input arrives broken. I treat these as ordinary events. The paths where someone could lose data get the hardest tests, and when I can't do something safely, the software should say so and stop.
+
+**Craft lives in the details.** Naming, error messages, startup time, the small friction nobody reports. Good taste comes from reading, rewriting and caring about the part few people will ever see.
+
+**Simple enough to understand. Fast enough to disappear. Tested enough to trust.**
 
 ## Activity
 <img src="assets/numbers.svg" width="100%" alt="Contributions, active days, longest streak and merged pull requests">
 <img src="assets/monthly.svg" width="100%" alt="Contributions by month">
 
 ## Tools
-<img src="https://skillicons.dev/icons?i=rust,kotlin,java,ts,python,c,tauri,androidstudio,linux,git" alt="Rust, Kotlin, Java, TypeScript, Python, C, Tauri, Android Studio, Linux, Git" />
+<img src="https://skillicons.dev/icons?i=rust,kotlin,zig,go,ts,python,c,postgres,nix,androidstudio,apple,linux,git" alt="Rust, Kotlin, Zig, Go, TypeScript, Python, C, PostgreSQL, NixOS, Android Studio, iOS, Linux, Git" />
 
 ## Get involved
 Try a project, report a bug or send a pull request. I'm glad to help you get started.

@@ -2,12 +2,13 @@
 import datetime as dt
 import json
 import pathlib
+import random
 import subprocess
 from xml.sax.saxutils import escape
 
 USER = "tung1883"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "assets"
-BG, EDGE, TEXT, DIM, ACCENT, ACCENT2 = "#0d1117", "#30363d", "#e6edf3", "#8b949e", "#a78bfa", "#38bdf8"
+BG, EDGE, TEXT, DIM, ACCENT, ACCENT2 = "#000000", "#1c1f2b", "#e6edf3", "#8b949e", "#a78bfa", "#38bdf8"
 
 QUERY = """
 { user(login: "%s") {
@@ -23,10 +24,35 @@ def fetch():
     return json.loads(run.stdout)["data"]["user"]
 
 
+def space(width, height, seed, stars):
+    """Plain black sky with mostly faint stars, after Umbr's "Eclipse" wallpaper. Seeded, so reruns match."""
+    rng = random.Random(seed)
+    out = (f'<defs><clipPath id="frame"><rect width="{width}" height="{height}" rx="10"/></clipPath></defs>'
+           '<style>.t{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.1}}'
+           '@media (prefers-reduced-motion:reduce){.t{animation:none}}</style>'
+           f'<g clip-path="url(#frame)"><rect width="{width}" height="{height}" fill="#000"/>')
+    for i in range(stars):
+        faint = rng.random()
+        twinkle = f' class="t" style="animation-delay:{rng.uniform(0, 4):.1f}s"' if i % 6 == 0 else ""
+        out += (f'<circle cx="{rng.uniform(0, width):.1f}" cy="{rng.uniform(0, height):.1f}" '
+                f'r="{1.3 if rng.random() < .15 else .75}" fill="#fff" opacity="{.18 + .76 * faint * faint:.2f}"{twinkle}/>')
+    return out + "</g>"
+
+
+def header():
+    body = (space(850, 220, "header", 150)
+            + label(425, 100, "Hi, I'm Tùng", 42, TEXT, weight=700)
+            + label(425, 138, "Systems engineer", 19, "#FFE4BE", weight=600)
+            + label(425, 168, "Filesystem · Devtools · Agent Harness", 15, "#c9d1d9"))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="850" height="220" viewBox="0 0 850 220" '
+            'font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Space banner">' + body + "</svg>" + chr(10))
+
+
 def card(width, height, title, body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
             f'font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="{escape(title)}">'
-            f'<rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="10" fill="{BG}" stroke="{EDGE}"/>'
+            f'{space(width, height, title, width * height // 2600)}'
+            f'<rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="10" fill="none" stroke="{EDGE}"/>'
             f'<text x="24" y="34" font-size="15" font-weight="600" fill="{TEXT}">{escape(title)}</text>{body}</svg>\n')
 
 
@@ -53,17 +79,24 @@ def monthly(days):
     for date, count in days:
         totals[date[:7]] = totals.get(date[:7], 0) + count
     months = sorted(totals)[-12:]
-    top = max(totals[m] for m in months) or 1
-    points = [(50 + i * 750 / (len(months) - 1), 215 - totals[m] / top * 140) for i, m in enumerate(months)]
+    # Round the axis up to four even steps: 100, 200, 250, 500, 1000...
+    peak = max(totals[m] for m in months) or 1
+    step = next(s * 10 ** e for e in range(7) for s in (1, 2, 2.5, 5) if s * 10 ** e * 4 >= peak)
+    top = step * 4
+    left, right, base, height = 70, 810, 220, 150
+    body = ""
+    for i in range(5):
+        y = base - i * height / 4
+        body += f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" stroke="{EDGE}"/>'
+        body += label(left - 10, y + 4, f"{step * i:,.0f}", 11, DIM, "end")
+    body += f'<path d="M{left} {base - height} V{base} H{right}" fill="none" stroke="{DIM}"/>'
+    points = [(left + 20 + i * (right - left - 40) / (len(months) - 1), base - totals[m] / top * height) for i, m in enumerate(months)]
     line = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    body = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".45"/>'
-            f'<stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient></defs>'
-            f'<polygon points="50,215 {line} 800,215" fill="url(#g)"/>'
-            f'<polyline points="{line}" fill="none" stroke="{ACCENT}" stroke-width="2.5" stroke-linejoin="round"/>')
-    for (x, y), m in zip(points, months):
-        body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{ACCENT2}"/>' + label(x, y - 10, totals[m], 11, TEXT)
-        body += label(x, 236, dt.date.fromisoformat(m + "-01").strftime("%b"))
-    return card(850, 255, "Contributions by month", body)
+    body += f'<polyline points="{line}" fill="none" stroke="{ACCENT}" stroke-width="2.5" stroke-linejoin="round"/>'
+    for (x, _), m in zip(points, months):
+        body += f'<line x1="{x:.1f}" y1="{base}" x2="{x:.1f}" y2="{base + 4}" stroke="{DIM}"/>'
+        body += label(x, base + 20, dt.date.fromisoformat(m + "-01").strftime("%b"), 11)
+    return card(850, 260, "Contributions by month", body)
 
 
 def main():
@@ -71,7 +104,7 @@ def main():
     weeks = data["contributionsCollection"]["contributionCalendar"]["weeks"]
     days = [(d["date"], d["contributionCount"]) for w in weeks for d in w["contributionDays"]]
     OUT.mkdir(exist_ok=True)
-    for name, svg in [("numbers", numbers(data, days)), ("monthly", monthly(days))]:
+    for name, svg in [("header", header()), ("numbers", numbers(data, days)), ("monthly", monthly(days))]:
         (OUT / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
     print("days", len(days), days[0][0], days[-1][0])
 
