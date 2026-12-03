@@ -7,7 +7,7 @@ I build high-performance, carefully crafted low-level software, from filesystems
 ### [Umbr](https://github.com/tung1883/umbr): orchestrate your AI agents, and prove your design holds
 Running one agent is easy. Running many without losing grip on your system is the hard part. Umbr coordinates your agents, shows your architecture through specs and diagrams, and brings model checking with Quint into the loop.
 
-### [Plain](https://github.com/tung1883/plain): a minimal phone that works for me
+### [Plain](https://github.com/tung1883/plain): a minimal phone that works
 I wanted a phone that stopped stealing my attention, so I stripped it down. Then I asked: why not make it useful? Today it supports my development work, with a shell into my computer, a view of its screen and processes, a code sandbox, notes and search.
 
 ### Totality: every disk and cloud, in one fast home
