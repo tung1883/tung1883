@@ -49,4 +49,4 @@ Try a project, report a bug or send a pull request. I'm glad to help you get sta
 Writing: [tung1883.github.io/blog](https://tung1883.github.io/blog)
 
 ## Support my work
-My open-source software is free. If it helps you, you can support it on [Ko-fi](https://ko-fi.com/tung1883), [Buy Me a Coffee](https://buymeacoffee.com/tung1883) or [Patreon](https://patreon.com/tung1883).
+My open-source software is free. If it helps you, you can support it on [Ko-fi](https://ko-fi.com/tung1883), [Buy Me a Coffee](https://buymeacoffee.com/tung1883) or [Patreon](https://patreon.com/tung1883). Supporters in Vietnam can [use VietQR](DONATE.md#for-supporters-in-vietnam).
