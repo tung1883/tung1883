@@ -48,7 +48,5 @@ Try a project, report a bug or send a pull request. I'm glad to help you get sta
 
 Writing: [tung1883.github.io/blog](https://tung1883.github.io/blog)
 
-<!-- Enable each link only after its page works.
 ## Support my work
-[GitHub Sponsors](https://github.com/sponsors/tung1883) · [Ko-fi](https://ko-fi.com/YOUR_KOFI_NAME) · [Buy Me a Coffee](https://buymeacoffee.com/YOUR_BMC_NAME) · [Patreon](https://patreon.com/YOUR_PATREON_NAME)
--->
+My open-source software is free. If it helps you, you can support it on [Ko-fi](https://ko-fi.com/tung1883), [Buy Me a Coffee](https://buymeacoffee.com/tung1883) or [Patreon](https://patreon.com/tung1883).
