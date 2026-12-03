@@ -18,7 +18,7 @@ A high-performance file manager written in Rust, with its own filesystem engines
 |---|---|
 | [Stegosaur](https://github.com/tung1883/stegosaur) | Hide encrypted files inside images, audio and text |
 | [Lüdd](https://github.com/tung1883/luedd) | A download manager with a desktop app, CLI and browser extension |
-| [pman](https://github.com/tung1883/pman) | Man-style documentation for languages and tools, in your terminal |
+| [tdocs](https://github.com/tung1883/tdocs) | Man-style documentation for languages and tools, in your terminal |
 
 ## How I build
 
